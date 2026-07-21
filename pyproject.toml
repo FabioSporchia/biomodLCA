@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "biomodLCA"
-version = "0.1.0"
+version = "0.1.1"
 description = "This is a Python package designed to take the European Commission Joint Research Centre (JRC) biomass flows dataset, turn it into a life cycle inventory-like matrix, implement future scenarios based on forecast of supply and demand of biomass sources and biobased products to generate an updated future version of the matrix, and support the identification of the marginal mix for LCA studies of bio-based products."
 readme = "README.md"
 requires-python = ">=3.13.5"

@@ -1,0 +1,6 @@
+pandas
+pulp
+logging
+gurobipy
+numpy
+scipy

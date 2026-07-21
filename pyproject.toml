@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biomodLCA"
+version = "0.1.0"
+description = "This is a Python package designed to take the European Commission Joint Research Centre (JRC) biomass flows dataset, turn it into a life cycle inventory-like matrix, implement future scenarios based on forecast of supply and demand of biomass sources and biobased products to generate an updated future version of the matrix, and support the identification of the marginal mix for LCA studies of bio-based products."
+readme = "README.md"
+requires-python = ">=3.13.5"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+
+authors = [{ name="Fabio Sporchia" }]
+
+dependencies = ["pandas>=2.3.0","PuLP>=3.1.1","gurobipy>=12.0.2","numpy>=1.26.4","scipy>=1.13.1"]
+
+[project.urls]
+Homepage = "https://github.com/FabioSporchia/biomodLCA"
+
+[tool.setuptools]
+py-modules = [
+    "disaggregation",
+    "competition",
+    "matrix_assembling"
+]
+

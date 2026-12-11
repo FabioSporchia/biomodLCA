@@ -1,29 +1,42 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "biomodLCA"
-version = "0.1.2"
+version = "2.0.0"
 description = "This is a Python package designed to take the European Commission Joint Research Centre (JRC) biomass flows dataset, turn it into a life cycle inventory-like matrix, implement future scenarios based on forecast of supply and demand of biomass sources and biobased products to generate an updated future version of the matrix, and support the identification of the marginal mix for LCA studies of bio-based products."
 readme = "README.md"
-requires-python = ">=3.13.5"
+requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE.txt"]
 
 authors = [{ name="Fabio Sporchia" }]
 
-dependencies = ["pandas>=2.3.0","PuLP>=3.1.1","gurobipy>=12.0.2","numpy>=1.26.4","scipy>=1.13.1"]
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "pulp>=2.9,<4",      # LP models; CBC bundled up to 3.x
+    "scipy>=1.10",        # used by one rules check in raw_mapping
+    "openpyxl>=3.1",     # Excel grid of the rules
+]
 
+[project.optional-dependencies]
+highs = ["highspy"]      # solver for PuLP 4, which bundles none
+iis = ["gurobipy"]       # infeasibility reports (optional)
+test = ["pytest"]
 [project.urls]
 Homepage = "https://github.com/FabioSporchia/biomodLCA"
-Repository = "https://github.com/FabioSporchia/biomodLCA"
-Issues = "https://github.com/FabioSporchia/biomodLCA/issues"
 
 [tool.setuptools]
 py-modules = [
-    "disaggregation",
+    "allocation",
     "competition",
-    "matrix_assembling"
+    "disaggregation",
+    "ensemble",
+    "lp_compat",
+    "matrix_assembling",
+    "matrix_inspection",
+    "node_labels",
+    "raw_mapping",
 ]
-

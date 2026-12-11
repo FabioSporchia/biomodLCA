@@ -1,6 +1,20 @@
-pandas
-pulp
-logging
-gurobipy
-numpy
-scipy
+biomodLCA — dependencies
+Python >= 3.10 (developed with 3.13).
+
+Install:   pip install -r requirements.txt
+For results identical to the documented examples, use requirements-lock.txt instead.
+
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10          # rules feasibility check (raw_mapping.validate_rules)
+openpyxl>=3.1        # Excel grid of the rules (optional feature, small package)
+
+PuLP 2.9-3.x bundles the CBC solver. PuLP 4 bundles none: the library would then need highspy,
+nd HiGHS can break ties between equally optimal solutions differently from CBC (same results
+tables, different individual flows). Capped below 4 so every machine uses CBC.
+pulp>=2.9,<4
+
+--- Optional -----------------------------------------------------------------------------------
+gurobipy           # only writes the infeasibility report of an infeasible scenario
+pytest             # to run tests/test_analytic.py
+jupyterlab         # to run the notebooks, if no Jupyter environment is installed yet
